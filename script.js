@@ -162,24 +162,19 @@ document.addEventListener('click', (event) => {
             break;
 
         case 'add__btn modal':
-            const maxAddFormInputs = 4;
             const addBookForm =
                 [...event.target.closest('#add__book').querySelectorAll('input')]
-                .map((element, index) => (index === maxAddFormInputs) ? element.checked : element.value);
+                    .map((element) => (element.value === '') ? undefined :
+                        (element.value !== '' && element.type !== 'checkbox') ? element.value : element.checked);
 
-            if (addBookForm.includes('')) {
-                addBook();
-            }
-            else {
-                addBook(...addBookForm);
-            }
+            addBook(...addBookForm);
             break;
 
         case 'edit__btn modal':
             const editBookForm =
                 [...event.target.closest('#edit__book').querySelectorAll('input')]
-                .map((element) => element.value);
-                
+                    .map((element) => element.value);
+
             editBooks(bookCardEdit, ...editBookForm);
             break;
     }
