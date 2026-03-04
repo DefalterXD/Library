@@ -148,12 +148,12 @@ document.addEventListener('click', (event) => {
             break;
 
         case 'delete__btn':
-            const bookCardDelete = event.target.closest('div[data-id]');
+            const bookCardToDelete = event.target.closest('div[data-id]');
             const foundedCardToDelete =
-                myLibrary.find((obj) => obj.id === bookCardDelete.dataset.id);
+                myLibrary.find((obj) => obj.id === bookCardToDelete.dataset.id);
             const index = myLibrary.indexOf(foundedCardToDelete);
             myLibrary.splice(index, 1);
-            deleteBooks(bookCardDelete);
+            bookCardToDelete.remove();
             break;
 
         case 'close__btn':
