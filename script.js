@@ -7,19 +7,16 @@ let bookCardEdit = '';
 
 const myLibrary = []
 
-const Book = function (src, name, author, pages, status) {
-    if (!new.target) {
-        throw Error("Use 'new' to create an object");
+class Book {
+    constructor(src, name, author, pages, status) {
+        this.id = crypto.randomUUID();
+        this.src = src;
+        this.name = name;
+        this.author = author;
+        this.pages = pages;
+        this.status = (status) ? 'read' : 'not read';
     }
-    this.id = crypto.randomUUID();
-    this.src = src;
-    this.name = name;
-    this.author = author;
-    this.pages = pages;
-    this.status = (status) ? 'read' : 'not read';
-}
 
-Book.prototype = {
     createCard() {
         const bookInfoContainer = document.createElement('div');
         bookInfoContainer.classList.add('book__info');
@@ -56,6 +53,12 @@ Book.prototype = {
         const bookDeleteBtn = document.createElement('button');
         bookDeleteBtn.classList.add('delete__btn');
 
+        this.#fillCard(bookImg, bookTitle, bookAuthor, bookPagesTitle, bookPages, bookStatusTitle, bookStatus, bookStatusBtn, bookEditBtn, bookDeleteBtn, bookCard);
+
+        this.#appendCard(bookInfoContainer, bookPagesContainer, bookStatusContainer, additionalInfoContainer, bookBtnContainer, bookImg, bookTitle, bookAuthor, bookPagesTitle, bookPages, bookStatusTitle, bookStatus, bookStatusBtn, bookEditBtn, bookDeleteBtn, bookCard);
+    }
+
+    #fillCard(bookImg, bookTitle, bookAuthor, bookPagesTitle, bookPages, bookStatusTitle, bookStatus, bookStatusBtn, bookEditBtn, bookDeleteBtn, bookCard) {
         bookImg.src = this.src;
         bookTitle.textContent = this.name;
         bookAuthor.textContent = this.author;
@@ -73,6 +76,9 @@ Book.prototype = {
         bookCard.dataset.id = this.id;
         bookCard.classList.add('book__card');
 
+    }
+
+    #appendCard(bookInfoContainer, bookPagesContainer, bookStatusContainer, additionalInfoContainer, bookBtnContainer, bookImg, bookTitle, bookAuthor, bookPagesTitle, bookPages, bookStatusTitle, bookStatus, bookStatusBtn, bookEditBtn, bookDeleteBtn, bookCard) {
         bookInfoContainer.append(bookTitle, bookAuthor);
 
         bookPagesContainer.append(bookPagesTitle, bookPages);
@@ -84,7 +90,8 @@ Book.prototype = {
         bookCard.append(bookImg, bookInfoContainer, additionalInfoContainer, bookBtnContainer);
 
         mainDisplay.appendChild(bookCard);
-    },
+    }
+
     bookStatus(status) {
         if (status.textContent === 'not read') {
             status.textContent = 'read';
@@ -98,11 +105,7 @@ Book.prototype = {
 const addBook = function addBookToTheLibrary(src = 'placeholder.avif', name = 'Unknown', author = 'Unknown', pages = '0', status = false) {
     const newBook = new Book(src, name, `by ${author}`, `${pages} pages`, status);
     myLibrary.push(newBook);
-    displayBooks(newBook);
-}
-
-const displayBooks = function displayBooksToTheLibrary(bookCard) {
-    bookCard.createCard();
+    displayBooks();
 }
 
 const deleteBooks = function deleteBooksFromTheLibrary(bookCard) {
