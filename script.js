@@ -108,9 +108,12 @@ const addBook = function addBookToTheLibrary(src = 'placeholder.avif', name = 'U
     displayBooks();
 }
 
-const deleteBooks = function deleteBooksFromTheLibrary(bookCard) {
-    bookCard.remove();
-}
+const displayBooks = function displayBooksToTheLibrary() {
+    for (bookCard of myLibrary) {
+        let isBookCardAlreadyInDisplay = mainDisplay.querySelector(`[data-id="${bookCard.id}"]`);
+        if (!isBookCardAlreadyInDisplay) bookCard.createCard();
+    };
+};
 
 const editBooks = function editBooksFromTheLibrary(bookCard, src, name, author, pages) {
     const bookCardImg = bookCard.querySelector('img');
@@ -123,7 +126,7 @@ const editBooks = function editBooksFromTheLibrary(bookCard, src, name, author, 
     bookCardAuthor.textContent = (author != '') ? `by ${author}` : bookCardAuthor.textContent;
     bookCardPages.textContent = (pages != '') ? `${pages} pages` : bookCardPages.textContent;
 
-}
+};
 
 document.addEventListener('click', (event) => {
     const btnClassName = event.target.className;
