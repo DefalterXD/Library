@@ -3,6 +3,13 @@ const mainDisplay = document.querySelector('.main__container');
 const addBookModal = document.querySelector('#add__book');
 const editBookModal = document.querySelector('#edit__book');
 
+const addUrlInput = addBookModal.querySelector('#image');
+const addTitleInput = addBookModal.querySelector('#title');
+const addAuthorInput = addBookModal.querySelector('#author');
+const addPagesInput = addBookModal.querySelector('#pages');
+
+
+
 let bookCardEdit = '';
 
 const myLibrary = []
@@ -125,7 +132,6 @@ const editBooks = function editBooksFromTheLibrary(bookCard, src, name, author, 
     bookCardName.textContent = (name != '') ? name : bookCardName.textContent;
     bookCardAuthor.textContent = (author != '') ? `by ${author}` : bookCardAuthor.textContent;
     bookCardPages.textContent = (pages != '') ? `${pages} pages` : bookCardPages.textContent;
-
 };
 
 document.addEventListener('click', (event) => {
@@ -156,29 +162,69 @@ document.addEventListener('click', (event) => {
             bookCardToDelete.remove();
             break;
 
-        case 'close__btn':
-            addBookModal.close();
-            editBookModal.close();
-            break;
-
-        case 'add__btn modal':
-            const addBookForm =
-                [...event.target.closest('#add__book').querySelectorAll('input')]
-                    .map((element) => (element.value === '') ? undefined :
-                        (element.value !== '' && element.type !== 'checkbox') ? element.value : element.checked);
-
-            addBook(...addBookForm);
-            break;
-
         case 'edit__btn modal':
             const editBookForm =
                 [...event.target.closest('#edit__book').querySelectorAll('input')]
                     .map((element) => element.value);
-
             editBooks(bookCardEdit, ...editBookForm);
+
+        case 'close__btn':
+            addBookModal.close();
+            editBookModal.close();
             break;
     }
 });
+
+
+addBookModal.addEventListener('input', (e) => {
+    const currentInput = e.target;
+    addUrlInput.setCustomValidity('');
+    addTitleInput.setCustomValidity('');
+    addAuthorInput.setCustomValidity('');
+    addPagesInput.setCustomValidity('');
+     if (!currentInput.validity.valid || currentInput.validity.valueMissing) {
+        addUrlInput.setCustomValidity('Please provide an url of the image');
+        return;
+    } else if (!addTitleInput.validity.valid || addTitleInput.validity.valueMissing) {
+        addTitleInput.setCustomValidity('Please provide a title of the book');
+        return;
+    } else if (!addAuthorInput.validity.valid || addAuthorInput.validity.valueMissing) {
+        addAuthorInput.setCustomValidity('Please provide an author of the book');
+        return;
+    } else if (!addPagesInput.validity.valid || addPagesInput.validity.valueMissing) {
+        addPagesInput.setCustomValidity('Please provide a number of pages of the book');
+        return;
+    }
+});
+
+addBookModal.addEventListener('submit', (e) => {
+
+    if (!addUrlInput.validity.valid || addUrlInput.validity.valueMissing) {
+        addUrlInput.setCustomValidity('Please provide an url of the image');
+        event.preventDefault();
+        return;
+    } else if (!addTitleInput.validity.valid || addTitleInput.validity.valueMissing) {
+        addTitleInput.setCustomValidity('Please provide a title of the book');
+        event.preventDefault();
+        return;
+    } else if (!addAuthorInput.validity.valid || addAuthorInput.validity.valueMissing) {
+        addAuthorInput.setCustomValidity('Please provide an author of the book');
+        event.preventDefault();
+        return;
+    } else if (!addAuthorInput.validity.valid || addAuthorInput.validity.valueMissing) {
+        addPagesInput.setCustomValidity('Please provide a number of pages of the book');
+        event.preventDefault();
+        return;
+    }
+
+    const addBookForm =
+        [...event.target.closest('#add__book').querySelectorAll('input')]
+            .map((element) => (element.value === '') ? undefined :
+                (element.value !== '' && element.type !== 'checkbox') ? element.value : element.checked);
+
+    addBook(...addBookForm);
+});
+
 
 
 addBook('https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781625587534/the-picture-of-dorian-gray-9781625587534_hr.jpg', 'The Picture of Dorian Gray', 'Oscar Wilde', 169, false);
