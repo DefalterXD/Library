@@ -29,13 +29,13 @@
         <h1 class="modal__title">Add Book</h1>
         <form method="dialog">
             <label for="image">Image URL:</label>
-            <input type="text" id="image" name="url" autocomplete="off">
+            <input type="url" id="image" name="url" autocomplete="off" required>
             <label for="title">Book Title:</label>
-            <input type="text" id="title" name="title" autocomplete="off">
+            <input type="text" id="title" name="title" autocomplete="off" required>
             <label for="author">Book Author:</label>
-            <input type="text" id="author" name="author" autocomplete="off">
+            <input type="text" id="author" name="author" autocomplete="off" required>
             <label for="pages">Book Pages:</label>
-            <input type="tel" id="pages" name="pages" autocomplete="off">
+            <input type="tel" id="pages" name="pages" autocomplete="off" required>
             <div class="status__container">
                 <p class="status__title">Status:</p>
                 <input type="checkbox" name="status" id="status">
